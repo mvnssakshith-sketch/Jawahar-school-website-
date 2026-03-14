@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parents Portal - Jawahar Vidyalayam Aswaraopeta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="portal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +91 8812-123456</span>
+                    <span><i class="fas fa-envelope"></i> info@jawaharvidyalayam.edu.in</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <img src="JPg.JPG" alt="Jawahar Vidyalayam Logo">
+                    </div>
+                    <div class="logo-text">
+                        <h1>Jawahar Vidyalayam</h1>
+                        <p>Aswaraopeta</p>
+                    </div>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#academics">Academics</a></li>
+                        <li><a href="index.html#facilities">Facilities</a></li>
+                        <li><a href="index.html#gallery">Gallery</a></li>
+                        <li><a href="portal.html" class="active">Parents Portal</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="banner-overlay"></div>
+        <div class="container">
+            <h2>Parents Portal</h2>
+            <p>Access your child's academic progress and fee details</p>
+        </div>
+    </section>
+
+    <!-- Portal Content -->
+    <section class="portal-section">
+        <div class="container">
+            <!-- Login Form (shown when not logged in) -->
+            <div id="loginSection" class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>Parent Login</h3>
+                        <p>Enter your credentials to access the portal</p>
+                    </div>
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label><i class="fas fa-id-card"></i> Student ID / Admission Number</label>
+                            <input type="text" id="studentId" placeholder="Enter Student ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="password" placeholder="Enter Password" required>
+                            <span class="password-toggle" onclick="togglePassword()">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-login">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+                    <div class="login-footer">
+                        <p>Demo Credentials:</p>
+                        <p><strong>Student ID:</strong> JV2024001 | <strong>Password:</strong> parent123</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard (shown when logged in) -->
+            <div id="dashboardSection" class="dashboard-container" style="display: none;">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <div class="student-info">
+                        <div class="student-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="student-details">
+                            <h3 id="studentName">Student Name</h3>
+                            <p>Class: <span id="studentClass">X-A</span> | Roll No: <span id="studentRoll">15</span></p>
+                            <p>Admission No: <span id="admissionNo">JV2024001</span></p>
+                        </div>
+                    </div>
+                    <button class="btn btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <!-- Dashboard Navigation Tabs -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="overview">
+                        <i class="fas fa-home"></i> Overview
+                    </button>
+                    <button class="tab-btn" data-tab="marks">
+                        <i class="fas fa-chart-bar"></i> Marks & Results
+                    </button>
+                    <button class="tab-btn" data-tab="fees">
+                        <i class="fas fa-rupee-sign"></i> Fee Details
+                    </button>
+                    <button class="tab-btn" data-tab="attendance">
+                        <i class="fas fa-calendar-check"></i> Attendance
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Overview Tab -->
+                    <div id="overview" class="tab-pane active">
+                        <div class="overview-cards">
+                            <div class="overview-card">
+                                <div class="card-icon attendance-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="card-info">
+                                    <h4>Attendance</h4>
+                                    <p class="card-value">92%</p>
+                                    <span class="card-label">This Month</span>
+                                </div>
+                            </div>
+                            <div class="overview-card">
+                                <div class="card-icon marks-icon">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <div class="card-info">
+                                    <h4>Last Exam</h4>
+                                    <p class="card-value">85%</p>
+                                    <span class="card-label">Unit Test 2</span>
+                                </div>
+                            </div>
+                            <div class="overview-card">
+                                <div class="card-icon fees-icon">
+                                    <i class="fas fa-rupee-sign"></i>
+                                </div>
+                                <div class="card-info">
+                                    <h4>Fee Due</h4>
+                                    <p class="card-value">₹15,000</p>
+                                    <span class="card-label pending">Due: 31 Mar 2026</span>
+                                </div>
+                            </div>
+                            <div class="overview-card">
+                                <div class="card-icon rank-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="card-info">
+                                    <h4>Class Rank</h4>
+                                    <p class="card-value">5th</p>
+                                    <span class="card-label">Out of 45 students</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="recent-activity">
+                            <h4><i class="fas fa-clock"></i> Recent Activity</h4>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-file-alt"></i></div>
+                                    <div class="activity-details">
+                                        <p>Unit Test 2 Results Published</p>
+                                        <span>March 10, 2026</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-money-bill"></i></div>
+                                    <div class="activity-details">
+                                        <p>Term 2 Fee Payment Reminder</p>
+                                        <span>March 5, 2026</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-calendar"></i></div>
+                                    <div class="activity-details">
+                                        <p>Parent-Teacher Meeting Scheduled</p>
+                                        <span>March 20, 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Marks Tab -->
+                    <div id="marks" class="tab-pane">
+                        <div class="marks-section">
+                            <div class="section-title">
+                                <h4><i class="fas fa-chart-bar"></i> Academic Performance</h4>
+                                <select id="examSelect" class="exam-select">
+                                    <option value="ut2">Unit Test 2 (Feb 2026)</option>
+                                    <option value="ut1">Unit Test 1 (Nov 2025)</option>
+                                    <option value="half">Half Yearly (Oct 2025)</option>
+                                </select>
+                            </div>
+
+                            <div class="marks-table-container">
+                                <table class="marks-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Subject</th>
+                                            <th>Max Marks</th>
+                                            <th>Marks Obtained</th>
+                                            <th>Grade</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="marksTableBody">
+                                        <tr>
+                                            <td><i class="fas fa-book subject-icon"></i> Telugu</td>
+                                            <td>100</td>
+                                            <td>88</td>
+                                            <td><span class="grade grade-a">A</span></td>
+                                            <td class="remarks good">Excellent</td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="fas fa-book subject-icon"></i> Hindi</td>
+                                            <td>100</td>
+                                            <td>82</td>
+                                            <td><span class="grade grade-a">A</span></td>
+                                            <td class="remarks good">Very Good</td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="fas fa-book subject-icon"></i> English</td>
+                                            <td>100</td>
+                                            <td>90</td>
+                                            <td><span class="grade grade-a">A+</span></td>
+                                            <td class="remarks good">Excellent</td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="fas fa-calculator subject-icon"></i> Mathematics</td>
+                                            <td>100</td>
+                                            <td>78</td>
+                                            <td><span class="grade grade-b">B+</span></td>
+                                            <td class="remarks average">Good</td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="fas fa-flask subject-icon"></i> Science</td>
+                                            <td>100</td>
+                                            <td>85</td>
+                                            <td><span class="grade grade-a">A</span></td>
+                                            <td class="remarks good">Very Good</td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="fas fa-globe subject-icon"></i> Social Studies</td>
+                                            <td>100</td>
+                                            <td>92</td>
+                                            <td><span class="grade grade-a">A+</span></td>
+                                            <td class="remarks good">Excellent</td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="total-row">
+                                            <td><strong>Total</strong></td>
+                                            <td><strong>600</strong></td>
+                                            <td><strong>515</strong></td>
+                                            <td><strong>85.83%</strong></td>
+                                            <td class="remarks good"><strong>Distinction</strong></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+                            <div class="marks-summary">
+                                <div class="summary-card">
+                                    <h5>Performance Summary</h5>
+                                    <div class="progress-bars">
+                                        <div class="progress-item">
+                                            <span>Telugu</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 88%;"></div>
+                                            </div>
+                                            <span>88%</span>
+                                        </div>
+                                        <div class="progress-item">
+                                            <span>Hindi</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 82%;"></div>
+                                            </div>
+                                            <span>82%</span>
+                                        </div>
+                                        <div class="progress-item">
+                                            <span>English</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 90%;"></div>
+                                            </div>
+                                            <span>90%</span>
+                                        </div>
+                                        <div class="progress-item">
+                                            <span>Mathematics</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 78%;"></div>
+                                            </div>
+                                            <span>78%</span>
+                                        </div>
+                                        <div class="progress-item">
+                                            <span>Science</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 85%;"></div>
+                                            </div>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="progress-item">
+                                            <span>Social</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 92%;"></div>
+                                            </div>
+                                            <span>92%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="download-section">
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-download"></i> Download Report Card
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-print"></i> Print Results
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fees Tab -->
+                    <div id="fees" class="tab-pane">
+                        <div class="fees-section">
+                            <div class="fee-summary-cards">
+                                <div class="fee-card total">
+                                    <i class="fas fa-wallet"></i>
+                                    <div class="fee-info">
+                                        <span>Total Annual Fee</span>
+                                        <h4>₹45,000</h4>
+                                    </div>
+                                </div>
+                                <div class="fee-card paid">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div class="fee-info">
+                                        <span>Amount Paid</span>
+                                        <h4>₹30,000</h4>
+                                    </div>
+                                </div>
+                                <div class="fee-card pending">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <div class="fee-info">
+                                        <span>Pending Amount</span>
+                                        <h4>₹15,000</h4>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fee-structure">
+                                <h4><i class="fas fa-list-alt"></i> Fee Structure - Academic Year 2025-26</h4>
+                                <table class="fee-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fee Type</th>
+                                            <th>Amount</th>
+                                            <th>Due Date</th>
+                                            <th>Status</th>
+                                            <th>Paid On</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Admission Fee</td>
+                                            <td>₹5,000</td>
+                                            <td>01 Jun 2025</td>
+                                            <td><span class="status-badge paid">Paid</span></td>
+                                            <td>28 May 2025</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Term 1 Tuition Fee</td>
+                                            <td>₹12,500</td>
+                                            <td>15 Jul 2025</td>
+                                            <td><span class="status-badge paid">Paid</span></td>
+                                            <td>10 Jul 2025</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Term 2 Tuition Fee</td>
+                                            <td>₹12,500</td>
+                                            <td>15 Nov 2025</td>
+                                            <td><span class="status-badge paid">Paid</span></td>
+                                            <td>12 Nov 2025</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Term 3 Tuition Fee</td>
+                                            <td>₹12,500</td>
+                                            <td>31 Mar 2026</td>
+                                            <td><span class="status-badge pending">Pending</span></td>
+                                            <td>-</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Lab Fee</td>
+                                            <td>₹1,500</td>
+                                            <td>31 Mar 2026</td>
+                                            <td><span class="status-badge pending">Pending</span></td>
+                                            <td>-</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Library Fee</td>
+                                            <td>₹1,000</td>
+                                            <td>31 Mar 2026</td>
+                                            <td><span class="status-badge pending">Pending</span></td>
+                                            <td>-</td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td><strong>Total</strong></td>
+                                            <td><strong>₹45,000</strong></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+                            <div class="payment-history">
+                                <h4><i class="fas fa-history"></i> Payment History</h4>
+                                <div class="history-list">
+                                    <div class="history-item">
+                                        <div class="history-icon"><i class="fas fa-receipt"></i></div>
+                                        <div class="history-details">
+                                            <p>Term 2 Tuition Fee Payment</p>
+                                            <span>Receipt No: JV/2025-26/0458</span>
+                                        </div>
+                                        <div class="history-amount">
+                                            <strong>₹12,500</strong>
+                                            <span>12 Nov 2025</span>
+                                        </div>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="history-icon"><i class="fas fa-receipt"></i></div>
+                                        <div class="history-details">
+                                            <p>Term 1 Tuition Fee Payment</p>
+                                            <span>Receipt No: JV/2025-26/0125</span>
+                                        </div>
+                                        <div class="history-amount">
+                                            <strong>₹12,500</strong>
+                                            <span>10 Jul 2025</span>
+                                        </div>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="history-icon"><i class="fas fa-receipt"></i></div>
+                                        <div class="history-details">
+                                            <p>Admission Fee Payment</p>
+                                            <span>Receipt No: JV/2025-26/0042</span>
+                                        </div>
+                                        <div class="history-amount">
+                                            <strong>₹5,000</strong>
+                                            <span>28 May 2025</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="payment-actions">
+                                <button class="btn btn-primary" onclick="showPaymentModal()">
+                                    <i class="fas fa-credit-card"></i> Pay Now (₹15,000)
+                                </button>
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-download"></i> Download Fee Receipt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Tab -->
+                    <div id="attendance" class="tab-pane">
+                        <div class="attendance-section">
+                            <div class="attendance-summary">
+                                <div class="attendance-card present">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <h4>Present</h4>
+                                        <p>198 Days</p>
+                                    </div>
+                                </div>
+                                <div class="attendance-card absent">
+                                    <i class="fas fa-times-circle"></i>
+                                    <div>
+                                        <h4>Absent</h4>
+                                        <p>12 Days</p>
+                                    </div>
+                                </div>
+                                <div class="attendance-card leave">
+                                    <i class="fas fa-calendar-minus"></i>
+                                    <div>
+                                        <h4>Leave</h4>
+                                        <p>5 Days</p>
+                                    </div>
+                                </div>
+                                <div class="attendance-card percentage">
+                                    <i class="fas fa-percentage"></i>
+                                    <div>
+                                        <h4>Attendance %</h4>
+                                        <p>92%</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="monthly-attendance">
+                                <h4><i class="fas fa-calendar-alt"></i> Monthly Attendance - March 2026</h4>
+                                <div class="calendar-grid">
+                                    <div class="calendar-header">
+                                        <span>Sun</span>
+                                        <span>Mon</span>
+                                        <span>Tue</span>
+                                        <span>Wed</span>
+                                        <span>Thu</span>
+                                        <span>Fri</span>
+                                        <span>Sat</span>
+                                    </div>
+                                    <div class="calendar-days">
+                                        <span class="empty"></span>
+                                        <span class="empty"></span>
+                                        <span class="empty"></span>
+                                        <span class="empty"></span>
+                                        <span class="empty"></span>
+                                        <span class="empty"></span>
+                                        <span class="holiday">1</span>
+                                        <span class="holiday">2</span>
+                                        <span class="present">3</span>
+                                        <span class="present">4</span>
+                                        <span class="present">5</span>
+                                        <span class="present">6</span>
+                                        <span class="present">7</span>
+                                        <span class="holiday">8</span>
+                                        <span class="holiday">9</span>
+                                        <span class="present">10</span>
+                                        <span class="present">11</span>
+                                        <span class="absent">12</span>
+                                        <span class="present">13</span>
+                                        <span class="present">14</span>
+                                        <span class="today">15</span>
+                                        <span class="future">16</span>
+                                        <span class="future">17</span>
+                                        <span class="future">18</span>
+                                        <span class="future">19</span>
+                                        <span class="future">20</span>
+                                        <span class="future">21</span>
+                                        <span class="future">22</span>
+                                        <span class="future">23</span>
+                                        <span class="future">24</span>
+                                        <span class="future">25</span>
+                                        <span class="future">26</span>
+                                        <span class="future">27</span>
+                                        <span class="future">28</span>
+                                        <span class="future">29</span>
+                                        <span class="future">30</span>
+                                        <span class="future">31</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-legend">
+                                    <span><i class="fas fa-circle present"></i> Present</span>
+                                    <span><i class="fas fa-circle absent"></i> Absent</span>
+                                    <span><i class="fas fa-circle holiday"></i> Holiday</span>
+                                    <span><i class="fas fa-circle today"></i> Today</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+            <h3><i class="fas fa-credit-card"></i> Make Payment</h3>
+            <div class="payment-details">
+                <p>Amount to Pay: <strong>₹15,000</strong></p>
+                <p>Fee Type: Term 3 Tuition Fee + Lab Fee + Library Fee</p>
+            </div>
+            <div class="payment-methods">
+                <h4>Select Payment Method</h4>
+                <div class="method-options">
+                    <label class="method-option">
+                        <input type="radio" name="paymentMethod" value="upi" checked>
+                        <span><i class="fas fa-mobile-alt"></i> UPI</span>
+                    </label>
+                    <label class="method-option">
+                        <input type="radio" name="paymentMethod" value="card">
+                        <span><i class="fas fa-credit-card"></i> Debit/Credit Card</span>
+                    </label>
+                    <label class="method-option">
+                        <input type="radio" name="paymentMethod" value="netbanking">
+                        <span><i class="fas fa-university"></i> Net Banking</span>
+                    </label>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-pay" onclick="processPayment()">
+                <i class="fas fa-lock"></i> Pay ₹15,000 Securely
+            </button>
+            <p class="secure-note"><i class="fas fa-shield-alt"></i> 100% Secure Payment</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="JPg.JPG" alt="Jawahar Vidyalayam Logo" class="footer-logo-img">
+                        <h3>Jawahar Vidyalayam</h3>
+                    </div>
+                    <p>Nurturing young minds with quality education and values since establishment.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#academics">Academics</a></li>
+                        <li><a href="portal.html">Parents Portal</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Portal Help</h4>
+                    <ul>
+                        <li><a href="#">Login Help</a></li>
+                        <li><a href="#">Reset Password</a></li>
+                        <li><a href="#">Payment FAQs</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-footer">
+                        <li><i class="fas fa-map-marker-alt"></i> Aswaraopeta, Telangana</li>
+                        <li><i class="fas fa-phone"></i> +91 8812-123456</li>
+                        <li><i class="fas fa-envelope"></i> info@jawaharvidyalayam.edu.in</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Jawahar Vidyalayam Aswaraopeta. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="portal.js"></script>
+</body>
+</html>

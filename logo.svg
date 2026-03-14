@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a5f7a"/>
+      <stop offset="100%" style="stop-color:#159895"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4a520"/>
+      <stop offset="100%" style="stop-color:#f5d76e"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer Circle -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="url(#blueGrad)" stroke-width="4"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+  
+  <!-- Inner Shield Shape -->
+  <path d="M100 25 L155 50 L155 100 C155 140 100 170 100 170 C100 170 45 140 45 100 L45 50 Z" 
+        fill="url(#blueGrad)" opacity="0.1" stroke="url(#blueGrad)" stroke-width="2"/>
+  
+  <!-- Book Base -->
+  <path d="M60 95 L100 80 L140 95 L140 130 L100 145 L60 130 Z" fill="#1a5f7a"/>
+  <path d="M100 80 L100 145" stroke="#ffffff" stroke-width="2"/>
+  <path d="M60 95 L100 80 L100 145 L60 130 Z" fill="#1a5f7a"/>
+  <path d="M100 80 L140 95 L140 130 L100 145 Z" fill="#159895"/>
+  
+  <!-- Book Pages -->
+  <path d="M65 98 L95 85 L95 140 L65 127 Z" fill="#ffffff" opacity="0.3"/>
+  <path d="M105 85 L135 98 L135 127 L105 140 Z" fill="#ffffff" opacity="0.2"/>
+  
+  <!-- Lamp of Knowledge -->
+  <ellipse cx="100" cy="65" rx="15" ry="8" fill="url(#goldGrad)"/>
+  <path d="M92 65 L92 50 L108 50 L108 65" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+  <path d="M88 50 L112 50" stroke="url(#goldGrad)" stroke-width="2"/>
+  <path d="M95 50 L95 42 L105 42 L105 50" fill="url(#goldGrad)"/>
+  
+  <!-- Flame -->
+  <path d="M100 42 C100 42 95 35 100 28 C105 35 100 42 100 42" fill="#d4a520"/>
+  <path d="M100 38 C100 38 98 34 100 30 C102 34 100 38 100 38" fill="#f5d76e"/>
+  
+  <!-- Stars -->
+  <polygon points="55,55 57,60 62,60 58,64 60,70 55,66 50,70 52,64 48,60 53,60" fill="url(#goldGrad)"/>
+  <polygon points="145,55 147,60 152,60 148,64 150,70 145,66 140,70 142,64 138,60 143,60" fill="url(#goldGrad)"/>
+  
+  <!-- JV Letters -->
+  <text x="100" y="175" text-anchor="middle" font-family="Times New Roman, serif" font-size="18" font-weight="bold" fill="#1a5f7a">JV</text>
+  
+  <!-- School Name Arc - Top -->
+  <path id="topArc" d="M30 100 A70 70 0 0 1 170 100" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1a5f7a">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">JAWAHAR VIDYALAYAM</textPath>
+  </text>
+  
+  <!-- Location Arc - Bottom -->
+  <path id="bottomArc" d="M35 115 A65 65 0 0 0 165 115" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="9" fill="#159895">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">ASWARAOPETA</textPath>
+  </text>
+</svg>
